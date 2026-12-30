@@ -1,0 +1,146 @@
+---
+import { contacto, cv, proyectos, experiencia, habilidades, areas, flujo } from '../data.js';
+const wa = `https://wa.me/${contacto.whatsapp}`;
+const menu = ['Perfil', 'Proyectos', 'Experiencia', 'Habilidades', 'Contacto'];
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>David Pantoja | Ingeniero de sistemas</title>
+  <meta name="description" content="Portafolio de David Pantoja: desarrollo full stack y seguridad informática.">
+</head>
+<body>
+<nav><div class="w">
+  <a class="logo" href="#">DP</a>
+  {menu.map((m) => <a href={`#${m.toLowerCase()}`}>{m}</a>)}
+  {cv && <a class="btn claro" href={cv} download>Descargar CV</a>}
+</div></nav>
+
+<header class="w hero">
+  <div>
+    <p class="estado">Ingeniero de Sistemas en iNariño</p>
+    <h1>Soy David <span>Pantoja.</span></h1>
+    <p class="intro">Ingeniero de Sistemas de la Universidad CESMAG, en Pasto. Automatizo procesos, desarrollo web y protejo la información.</p>
+    <ul class="cifras">
+      <li><b>{proyectos.length}</b>sitios publicados</li>
+      <li><b>2.000</b>usuarios reorganizados</li>
+      <li><b>B2</b>inglés</li>
+    </ul>
+    <a class="btn claro" href="#proyectos">Ver proyectos</a>
+    <a class="btn" href="#contacto">Contactar</a>
+  </div>
+  <div class="lado">
+  <img class="foto" src="/foto.jpg" alt="David Pantoja">
+  <pre aria-label="Resumen de mi forma de trabajo"><code><i>// cómo construyo</i>
+<em>const</em> david = {'{'}
+  frontend: ["React", "Vue", "Astro"],
+  backend:  ["Node", "Django"],
+  seguridad: "mínimo privilegio",
+  flujo: ["especificar",
+          "probar", "entregar"],
+{'}'};</code></pre>
+  </div>
+</header>
+
+<main class="w">
+  <section id="perfil">
+    <h2>Lo que puedo aportar</h2>
+    <p class="lead">Combino desarrollo full stack con apoyo de IA, automatización de datos y seguridad. Especifico antes de construir, valido con pruebas y controlo los riesgos.</p>
+    <div class="grid">
+      {areas.map(([t, d, tags]) => (<div class="card area"><h3>{t}</h3><p>{d}</p>{tags.map((x) => <span class="tag">{x}</span>)}</div>))}
+    </div>
+    <h3 class="sub">Cómo trabajo</h3>
+    <ol class="flujo">{flujo.map(([t, d]) => (<li><b>{t}</b>{d}</li>))}</ol>
+  </section>
+
+  <section id="proyectos">
+    <h2>Proyectos</h2>
+    <div class="grid">
+      {proyectos.map((p) => (
+        <a class="card" href={p.url} target="_blank" rel="noopener">
+          {p.img ? <img src={p.img} alt={`Captura de ${p.nombre}`} loading="lazy">
+                 : <span class="sin-img">{p.url.replace('https://', '')}</span>}
+          <h3>{p.nombre}</h3><p>{p.texto}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <h2>Experiencia</h2>
+    {experiencia.map((e) => (
+      <article>
+        <div><h3>{e.cargo}</h3><p>{e.lugar}<br>{e.fecha}</p></div>
+        <ul>{e.logros.map((l) => <li>{l}</li>)}</ul>
+      </article>
+    ))}
+  </section>
+
+  <section id="habilidades">
+    <h2>Habilidades</h2>
+    <div class="grid">
+      {Object.entries(habilidades).map(([t, d]) => (<div class="card caja"><h3>{t}</h3><p>{d}</p></div>))}
+    </div>
+    <p>Formación: Ingeniería de Sistemas (CESMAG, 2025) e Introducción a la Ciberseguridad (Cisco Networking Academy). Español nativo, inglés B2.</p>
+  </section>
+
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <p>Pasto, Nariño, Colombia.</p>
+    <a class="btn claro" href={`mailto:${contacto.correo}`}>Enviar correo</a>
+    <a class="btn" href={wa}>WhatsApp</a>
+    {contacto.linkedin && <a class="btn" href={contacto.linkedin}>LinkedIn</a>}
+    {contacto.github && <a class="btn" href={contacto.github}>GitHub</a>}
+  </section>
+</main>
+</body>
+</html>
+
+<style is:global>
+  :root { --fondo:#12161c; --caja:#181e26; --texto:#f2f5f8; --suave:#9aa6b4; --acento:#8fd3ff; --linea:#2a323d; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:5rem; }
+  body { margin:0; background:var(--fondo); color:var(--texto); font:1rem/1.6 system-ui, sans-serif; }
+  .w { max-width:1120px; margin:auto; padding-inline:1.25rem; }
+  a { color:inherit; text-decoration:none; }
+  nav { position:sticky; top:0; z-index:1; background:var(--fondo); border-bottom:1px solid var(--linea); }
+  nav .w { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:1.5rem; min-height:4rem; font-size:.9rem; }
+  nav a:hover { color:var(--acento); }
+  .logo { margin-right:auto; font-weight:700; font-size:1.3rem; }
+  .hero { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:3rem; align-items:center; padding-block:5rem; }
+  .estado, h1 span, em { color:var(--acento); font-style:normal; }
+  h1 { font-size:clamp(3rem, 8vw, 5.5rem); line-height:1; font-weight:500; letter-spacing:-.03em; margin:1rem 0; }
+  h1 span { display:block; }
+  .intro, article p, article li, .card p, i { color:var(--suave); }
+  .cifras { display:flex; flex-wrap:wrap; gap:2.5rem; list-style:none; padding:1.25rem 0; border-block:1px solid var(--linea); color:var(--suave); font-size:.85rem; }
+  .cifras b { display:block; color:var(--texto); font-size:1.6rem; font-weight:500; }
+  .btn { display:inline-block; margin:.25rem .5rem .25rem 0; padding:.7rem 1.4rem; border:1px solid var(--linea); border-radius:8px; font-weight:600; }
+  .btn:hover { border-color:var(--acento); }
+  nav .claro, .claro { background:var(--texto); color:var(--fondo); }
+  nav .claro:hover { color:var(--fondo); }
+  pre { margin:0; padding:1.75rem; background:var(--caja); border:1px solid var(--linea); border-radius:10px; overflow-x:auto; font-size:.9rem; line-height:1.9; }
+  section { border-top:1px solid var(--linea); padding-block:3.5rem; }
+  h2 { font-size:2rem; font-weight:500; margin:0 0 1.5rem; }
+  h3 { margin:.5rem 0 0; font-size:1.05rem; }
+  .grid { display:grid; gap:1.25rem; grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .card { padding:1rem; background:var(--caja); border:1px solid var(--linea); border-radius:10px; }
+  a.card:hover { border-color:var(--acento); }
+  .card img, .sin-img { width:100%; aspect-ratio:16/9; object-fit:cover; object-position:left top; border-radius:6px; }
+  .sin-img { display:grid; place-items:center; background:var(--fondo); color:var(--suave); }
+  article { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap:1rem; padding-block:1.25rem; }
+  .lead { max-width:65ch; font-size:1.15rem; color:var(--suave); margin:0 0 2rem; }
+  .area { padding:1.5rem; transition:transform .2s, border-color .2s; }
+  .area:hover, a.card:hover { transform:translateY(-4px); border-color:var(--acento); }
+  .area h3 { color:var(--acento); margin-top:0; }
+  .tag { display:inline-block; margin:0 .4rem .4rem 0; padding:.1rem .6rem; border:1px solid var(--linea); border-radius:99px; font-size:.8rem; }
+  .sub { margin:2.5rem 0 1rem; }
+  .flujo { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1.5rem; list-style-position:inside; padding:0; color:var(--suave); }
+  .flujo li { border-top:2px solid var(--acento); padding-top:.75rem; }
+  .flujo b { color:var(--texto); margin-right:.5rem; display:block; }
+  body { background-image:radial-gradient(circle at 20% 0, #1d3346 0, transparent 40rem); }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
+  .lado { display:grid; gap:1.25rem; width:100%; max-width:420px; margin-inline:auto; min-width:0; }
+  .foto { width:100%; aspect-ratio:4/5; object-fit:cover; object-position:60% 30%; border-radius:16px; border:1px solid var(--linea); box-shadow:12px 12px 0 var(--caja); }
+</style>
